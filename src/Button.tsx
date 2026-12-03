@@ -1,7 +1,12 @@
 interface ButtonProps {
   title: string;
+  disabled: boolean;
 }
 
-export const Button = ({ title }: ButtonProps) => {
-  return <button type="button">{title}</button>;
+export const Button = ({ title, disabled }: ButtonProps) => {
+  return (
+    <button type="button" disabled={disabled}>
+      {title}
+    </button>
+  );
 };

@@ -1,3 +1,7 @@
-export const Button = ({ title }: { title: string }) => {
+interface ButtonProps {
+  title: string;
+}
+
+export const Button = ({ title }: ButtonProps) => {
   return <button type="button">{title}</button>;
 };

@@ -1,5 +1,10 @@
-import type { FC } from "react";
+import { Button } from "./Button";
 
-export const App: FC = () => {
-  return <div>App</div>;
+export const App = () => {
+  return (
+    <div>
+      <h1>Welcome to my app</h1>
+      <Button title="I'm a button" />
+    </div>
+  );
 };

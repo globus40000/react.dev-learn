@@ -1,10 +1,10 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, use, useState } from "react";
 
 type Theme = "light" | "dark" | "system";
 
 const ThemeContext = createContext<Theme>("system");
 
-const useGetTheme = () => useContext(ThemeContext);
+const useGetTheme = () => use(ThemeContext);
 
 const MyComponent = () => {
   const theme = useGetTheme();

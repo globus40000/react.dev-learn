@@ -1,46 +1,27 @@
-import { useReducer } from "react";
+import { createContext, useContext, useState } from "react";
 
-interface State {
-  count: number;
-}
+type Theme = "light" | "dark" | "system";
 
-type CounterAction =
-  | { type: "reset" }
-  | { type: "setCount"; value: State["count"] };
+const ThemeContext = createContext<Theme>("system");
 
-const initialState: State = { count: 0 };
+const useGetTheme = () => useContext(ThemeContext);
 
-function stateReducer(state: State, action: CounterAction): State {
-  switch (action.type) {
-    case "reset":
-      return initialState;
-    case "setCount":
-      return { ...state, count: action.value };
-    default:
-      throw new Error("Unknown action");
-  }
-}
-
-export const App = () => {
-  const [state, dispatch] = useReducer(stateReducer, initialState);
-
-  const addFive = () => {
-    dispatch({ type: "setCount", value: state.count + 5 });
-  };
-  const reset = () => {
-    dispatch({ type: "reset" });
-  };
+const MyComponent = () => {
+  const theme = useGetTheme();
 
   return (
     <div>
-      <h1>Welcome to my counter</h1>
-      <p>Count: {state.count}</p>
-      <button type="button" onClick={addFive}>
-        Add 5
-      </button>
-      <button type="button" onClick={reset}>
-        Reset
-      </button>
+      <p>Current theme: {theme}</p>
     </div>
+  );
+};
+
+export const App = () => {
+  const [theme] = useState<Theme>("light");
+
+  return (
+    <ThemeContext value={theme}>
+      <MyComponent />
+    </ThemeContext>
   );
 };

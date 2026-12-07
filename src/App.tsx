@@ -1,27 +1,10 @@
-import { createContext, use, useState } from "react";
-
-type Theme = "light" | "dark" | "system";
-
-const ThemeContext = createContext<Theme>("system");
-
-const useGetTheme = () => use(ThemeContext);
-
-const MyComponent = () => {
-  const theme = useGetTheme();
-
-  return (
-    <div>
-      <p>Current theme: {theme}</p>
-    </div>
-  );
-};
+import { MyComponent } from "./MyComponent/MyComponent";
+import { ThemeContextProvider } from "./ThemeContextProvider/ThemeContextProvider";
 
 export const App = () => {
-  const [theme] = useState<Theme>("light");
-
   return (
-    <ThemeContext value={theme}>
+    <ThemeContextProvider>
       <MyComponent />
-    </ThemeContext>
+    </ThemeContextProvider>
   );
 };

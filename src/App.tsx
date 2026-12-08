@@ -1,10 +1,9 @@
-import { MyComponent } from "./MyComponent/MyComponent";
-import { ThemeContextProvider } from "./ThemeContextProvider/ThemeContextProvider";
+import { TaskTimer } from "./TaskTimer/TaskTimer";
 
 export const App = () => {
   return (
-    <ThemeContextProvider>
-      <MyComponent />
-    </ThemeContextProvider>
+    <div>
+      <TaskTimer />
+    </div>
   );
 };

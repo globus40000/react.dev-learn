@@ -1,66 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-
-type TimerState =
-  | { status: "stopped" }
-  | { status: "running"; secondsElapsed: number }
-  | { status: "paused"; secondsElapsed: number; reason: string };
+import { useTimer } from "./useTimer";
 
 export const TaskTimer = () => {
-  const [timerState, setTimerState] = useState<TimerState>({
-    status: "stopped",
-  });
-
-  const startTimer = () => {
-    setTimerState({
-      status: "running",
-      secondsElapsed: 0,
-    });
-  };
-  const stopTimer = () => {
-    setTimerState({ status: "stopped" });
-  };
-  const pauseTimer = () => {
-    if (timerState.status === "running") {
-      setTimerState({
-        status: "paused",
-        secondsElapsed: timerState.secondsElapsed,
-        reason: "UFO came to Earth",
-      });
-    }
-  };
-  const resumeTimer = () => {
-    if (timerState.status === "paused") {
-      setTimerState({
-        status: "running",
-        secondsElapsed: timerState.secondsElapsed,
-      });
-    }
-  };
-
-  const timerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (timerState.status == "running") {
-      timerRef.current = setInterval(() => {
-        setTimerState((state) => {
-          if (state.status === "running") {
-            return {
-              status: "running",
-              secondsElapsed: state.secondsElapsed + 1,
-            };
-          }
-          return state;
-        });
-      }, 1000);
-    }
-
-    return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-  }, [timerState.status]);
+  const { timerState, startTimer, stopTimer, pauseTimer, resumeTimer } =
+    useTimer();
 
   return (
     <div>

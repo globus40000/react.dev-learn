@@ -64,8 +64,8 @@ export const useTimer = () => {
     }
 
     return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
+      if (timerRef.current !== null) {
+        window.clearInterval(timerRef.current);
         timerRef.current = null;
       }
     };

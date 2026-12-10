@@ -50,7 +50,7 @@ export const useTimer = () => {
 
   useEffect(() => {
     if (timerState.status == "running") {
-      timerRef.current = setInterval(() => {
+      timerRef.current = window.setInterval(() => {
         setTimerState((state) => {
           if (state.status === "running") {
             return {

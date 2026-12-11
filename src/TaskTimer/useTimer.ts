@@ -1,49 +1,91 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 
 type TimerState =
   | { status: "stopped" }
   | { status: "running"; secondsElapsed: number }
   | { status: "paused"; secondsElapsed: number; reason: string };
 
+interface StartAction {
+  type: "START";
+}
+interface StopAction {
+  type: "STOP";
+}
+interface PauseAction {
+  type: "PAUSE";
+  payload: { reason: string };
+}
+interface ResumeAction {
+  type: "RESUME";
+}
+interface TickAction {
+  type: "TICK";
+}
+
+type TimerAction =
+  | StartAction
+  | StopAction
+  | PauseAction
+  | ResumeAction
+  | TickAction;
+
+const reducer = (state: TimerState, action: TimerAction): TimerState => {
+  switch (action.type) {
+    case "START":
+      return {
+        status: "running",
+        secondsElapsed: 0,
+      };
+    case "STOP":
+      return {
+        status: "stopped",
+      };
+    case "PAUSE":
+      return state.status === "running"
+        ? {
+            status: "paused",
+            secondsElapsed: state.secondsElapsed,
+            reason: action.payload.reason,
+          }
+        : state;
+    case "RESUME":
+      return state.status === "paused"
+        ? {
+            status: "running",
+            secondsElapsed: state.secondsElapsed,
+          }
+        : state;
+    case "TICK":
+      return state.status === "running"
+        ? {
+            status: "running",
+            secondsElapsed: state.secondsElapsed + 1,
+          }
+        : state;
+    default:
+      return state;
+  }
+};
+
+const initialState: TimerState = { status: "stopped" };
+
 export const useTimer = () => {
-  const [timerState, setTimerState] = useState<TimerState>({
-    status: "stopped",
-  });
+  const [timerState, dispatch] = useReducer(reducer, initialState);
 
   const startTimer = useCallback(() => {
-    setTimerState({
-      status: "running",
-      secondsElapsed: 0,
-    });
+    dispatch({ type: "START" });
   }, []);
 
   const stopTimer = useCallback(() => {
-    setTimerState({ status: "stopped" });
+    dispatch({ type: "STOP" });
   }, []);
 
   const pauseTimer = useCallback(() => {
-    setTimerState((state) => {
-      if (state.status === "running") {
-        return {
-          status: "paused",
-          secondsElapsed: state.secondsElapsed,
-          reason: "UFO came to Earth",
-        };
-      }
-      return state;
-    });
+    dispatch({ type: "PAUSE", payload: { reason: "UFO came to Earth" } });
   }, []);
 
   const resumeTimer = useCallback(() => {
-    setTimerState((state) => {
-      if (state.status === "paused") {
-        return {
-          status: "running",
-          secondsElapsed: state.secondsElapsed,
-        };
-      }
-      return state;
-    });
+    dispatch({ type: "RESUME" });
   }, []);
 
   const timerRef = useRef<number | null>(null);
@@ -51,15 +93,7 @@ export const useTimer = () => {
   useEffect(() => {
     if (timerState.status === "running") {
       timerRef.current = window.setInterval(() => {
-        setTimerState((state) => {
-          if (state.status === "running") {
-            return {
-              status: "running",
-              secondsElapsed: state.secondsElapsed + 1,
-            };
-          }
-          return state;
-        });
+        dispatch({ type: "TICK" });
       }, 1000);
     }
 

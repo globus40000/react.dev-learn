@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer } from "react";
 
 type TimerState =
   | { status: "stopped" }
@@ -99,19 +99,19 @@ export const useTimer = () => {
     dispatch({ type: ActionType.RESUME });
   }, []);
 
-  const timerRef = useRef<number | null>(null);
-
   useEffect(() => {
+    let timerId: number | null = null;
+
     if (timerState.status === "running") {
-      timerRef.current = window.setInterval(() => {
+      timerId = window.setInterval(() => {
         dispatch({ type: ActionType.TICK });
       }, 1000);
     }
 
     return () => {
-      if (timerRef.current !== null) {
-        window.clearInterval(timerRef.current);
-        timerRef.current = null;
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
       }
     };
   }, [timerState.status]);

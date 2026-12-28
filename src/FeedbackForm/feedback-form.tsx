@@ -17,7 +17,7 @@ export const FeedbackForm = () => {
     <form onSubmit={handleSubmit}>
       <textarea value={message} onChange={handleTextChange} />
       <button type="submit">Submit</button>
-      <p>The form is {submitted ? "" : "not"} submitted</p>
+      {submitted && <p>The form is submitted</p>}
     </form>
   );
 };
